@@ -24,61 +24,90 @@
 
 # ---------------------------------------
 [General]
-doh3-server = https://dns.wwhooo.xyz/name
-doq-server = quic://dns.wwhooo.xyz:853
-doh-server = https://wwhooo.xyz/name
-dns-server = system
-# IPv6 支持
+# 设置默认 IP 栈；可选 v4-only、dual、prefer-v4、prefer-v6、v6-only。
 ip-mode = dual
+# 设置 IPv6 虚拟接口模式；可选 off、auto、always。
 ipv6-vif = auto
+
 # UDP相关
-disable-stun = true
-udp-fallback-mode = REJECT
+# 是否阻止 STUN 流量。
+disable-stun = false
+# UDP 未匹配到可用代理能力时的回退方式；可选 REJECT、DIRECT。
+udp-fallback-mode = DIRECT
+
 # SNI辅助规则匹配
+# 当请求目标是 IP 时，是否通过 TLS SNI 辅助域名分流。
 sni-sniffing = true
 # 策略组切换时关闭连接
 disconnect-on-policy-change = true
-# 域名拦截行为
+# 设置域名 REJECT 的执行阶段；可选 DNS、Request。
 domain-reject-mode = DNS
+# 设置 DNS 阶段 REJECT 的返回方式；可选 LoopbackIP、NoAnswer、NXDomain。
+dns-reject-mode = NoAnswer
+
 # > 跳过代理
 # 跳过某个域名或者 IP 段，这些目标主机将不会由 Loon Proxy 处理。
-skip-proxy = localhost,*.local,captive.apple.com,e.crashlytics.com,www.baidu.com,passenger.t3go.cn,yunbusiness.ccb.com,wxh.wo.cn,gate.lagou.com,www.abchina.com.cn,login-service.mobile-bank.psbc.com,mobile-bank.psbc.com,10.0.0.0/8,127.0.0.1/32,172.16.0.0/12,192.168.0.0/16,192.168.122.1/32,193.168.0.1/32,::1/128,fe80::/10
+# 指定不经过系统 HTTP/SOCKS 代理的局域网地址和域名。
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local
 # > Always Real IP Hosts
-# DNS 数据包将被转发到上游 DNS 服务器。
-real-ip = *.10099.com.cn,*.cmpassport.com,*.jegotrip.com.cn,*.icitymobile.mobi,id6.me,*.pingan.com.cn
-# 绕过路由
-bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.18.0.0/15,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+# 下列域名不使用 Fake IP 映射。
+real-ip = *.apple.com,*.icloud.com
+# 指定绕过 TUN 虚拟网卡的保留地址和局域网地址。
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+# 指定需要进入 TUN 的 IPv4 地址或网段。使用带前缀的 CIDR，多个条目用逗号分隔。
+include-tun = 192.0.2.10/32,203.0.113.0/28
+
 # DNS 服务器
 dns-server = 8.8.4.4,8.8.8.8
-#doh-server = https://9f3b7c1e4a6d8b2f5c0e7a9d3b1f6c4e.cloudlinks.info:8080
-# doh3-server = https://dns.google/dns-query,https://dns.alidns.com/dns-query
-# doh-server = https://doh.dns.apple.com/dns-query,https://dns.google/dns-query,https://dns.alidns.com/dns-query
+doh3-server = https://wwhooo.xyz/name
+doh-server = https://wwhooo.xyz/name
+doq-server = quic://wwhooo.xyz:853
 
 # Hijack DNS
-# 默认情况下，Loon 只返回发送到 Loon DNS 地址的 DNS 查询的假 IP 地址(198.18.0.2)。
-# 有些设备或软件总是使用硬编码的 DNS 服务器。 (例如 Google Speakers 总是使用 8.8.8.8)。 您可以使用此选项劫持查询，以获得一个假地址。
-hijack-dns = 8.8.8.8:53,8.8.4.4:53
+# 劫持发往任意服务器 53 端口的 DNS 请求并交给 Loon 处理。
+hijack-dns = *:53
+
 # Wi-Fi 访问
+# 是否允许局域网设备访问 Loon 的 HTTP/SOCKS5 服务。
 allow-wifi-access = false
-wifi-access-http-port = 1234
-wifi-access-socks5-port = 1235
+# 设置局域网 HTTP 代理服务端口。
+wifi-access-http-port = 7222
+# 设置局域网 SOCKS5 代理服务端口。
+wifi-access-socks5-port = 7221
+# 是否允许通过局域网代理访问 MITM 功能。
 mitm-on-wifi-access = false
+
 # 代理测速 URL
+# 设置代理节点延迟测试 URL。
+proxy-test-url = http://bing.com/generate_204
+# 设置直连网络可用性测试 URL。
 internet-test-url = http://wifi.vivo.com.cn/generate_204
-proxy-test-url = http://www.gstatic.com/generate_204
-# 测速超时 (s)
+# 设置节点测试超时时间，单位为秒。
 test-timeout = 5
-# 网络接口
+
+# 设置出站接口选择模式；可选 auto、cellular、performance、balance。
 interface-mode = auto
+
+# 策略变化后是否断开已有连接，使新策略立即生效。
+disconnect-on-policy-change = false
 # 当节点连续失败多少次后开始切换节点
 switch-node-after-failure-times = 3
+
 # ssid-trigger参数，用于指定SSID下流量模式切换，（default表示默认，cellular表示蜂窝，目前支持三种值：rule，direct，proxy） 
-# ssid-trigger = "default":rule, "cellular":rule,"ASUS_5G":direct
+# 按网络环境切换运行模式；键必须使用双引号，值可为 direct、rule、proxy。
+ssid-trigger = "default":rule, "cellular":rule, "Example Wi-Fi":direct
+
 # geoip和asn
-geoip-url = https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb
-ipasn-url = https://cdn.jsdelivr.net/gh/P3TERX/GeoLite.mmdb@download/GeoLite2-ASN.mmdb
+# geoip-url = https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb
+# ipasn-url = https://cdn.jsdelivr.net/gh/P3TERX/GeoLite.mmdb@download/GeoLite2-ASN.mmdb
+# 设置自定义 GeoIP 数据库下载地址，文件应为 MaxMind MMDB 格式。
+geoip-url = https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-Country.mmdb?inline=false
+# 设置自定义 IP-ASN 数据库下载地址，文件应为 MaxMind MMDB 格式。
+ipasn-url = https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-ASN.mmdb?inline=false
+
 # 解析器
-resource-parser = https://cdn.jsdelivr.net/gh/sub-store-org/Sub-Store@release/sub-store-parser.loon.min.js
+# 设置订阅资源解析器脚本 URL；目前推荐使用插件的方式进行资源解析增强。
+# resource-parser = https://cdn.jsdelivr.net/gh/sub-store-org/Sub-Store@release/sub-store-parser.loon.min.js
 
 # ---------------------------------------
 [Host]
@@ -89,13 +118,11 @@ raw.githubusercontent.com = server:8.8.8.8
 
 # ---------------------------------------
 [Remote Proxy]
-下北沢 = https://api.cloudlinks.info/linkcloud/bUFBA5SnmLGEA58X?clash=1,parser-enabled = true,udp=default,block-quic=default,fast-open=default,vmess-aead=default,skip-cert-verify=default,enabled=true,flexible-sni=true
-Doriya = https://subcdn.rtx.al/getgetsub/d9a6e1d2f86a92d24faa69d2daf3b55b,udp=default,block-quic=default,fast-open=default,vmess-aead=default,skip-cert-verify=default,enabled=true,flexible-sni=true
-🐟临时使用 = https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml#delreg=.*&rename=@tg%40ddgksf2021-+@num-$index7,parser-enabled = true,udp=true,block-quic=true,fast-open=true,vmess-aead=true,skip-cert-verify=true,enabled=false,flexible-sni=true
+🐟临时使用 = https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml,parser-enabled = true,udp=true,block-quic=true,fast-open=true,vmess-aead=true,skip-cert-verify=true,enabled=false,flexible-sni=true
 
 # ---------------------------------------
 [Proxy Group]
-手动 = select,美国,加拿大,欧盟,英国,台湾,香港,韩国,日本,新加坡,家宽,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Alpha/Maying.png
+# 手动 = select,美国,加拿大,欧盟,英国,台湾,香港,韩国,日本,新加坡,家宽,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Alpha/Maying.png
 FINAL = select,全球加速,DIRECT,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
 全球加速 = select,手动,节点选择,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
 节点选择 = select,手动,香港节点,台湾节点,狮城节点,日本节点,韩国节点,阿美利卡,加拿大鹅,欧盟委员会,日不落帝国,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
@@ -152,9 +179,6 @@ https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/ChinaM
 # ---------------------------------------
 [Proxy Chain]
 [Rule]
-DOMAIN,dns.google,阿美利卡
-DOMAIN-KEYWORD,github,全球加速
-DOMAIN,raw.githubusercontent.com,全球加速
 # > 一些比较容易忽视的分流
 # DOMAIN, ad.12306.cn, DIRECT
 # DOMAIN, sdkapp.uve.weibo.com, DIRECT
@@ -194,7 +218,6 @@ https://ddgksf2013.top/module/ScriptHub.Loon.plugin, enabled=true
 https://github.com/chavyleung/scripts/raw/master/box/rewrite/boxjs.rewrite.loon.plugin, policy=FINAL, enabled=true
 https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
 https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
-https://github.com/NSRingo/Maps/releases/latest/download/iRingo.Maps.plugin, enabled=false
 https://kelee.one/Tool/Loon/Lpx/Auto_Join_TF.lpx, policy=DIRECT, enabled=true
 
 # ---------------------------------------
