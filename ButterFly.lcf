@@ -1,0 +1,207 @@
+# ---------------------------------------
+# Loon配置 by Tartarus ddgksf2013
+# 修改版本 by MrKangHI
+# Loon官方文档：https://nsloon.app/docs/intro
+# Loon教程链接：https://coffee-elderberry-22b.notion.site/Loon-71747252d5054551a8cd10924064899c
+# Loon第三方知识库：https://t.me/ibilibili/581
+# Loon规则GitHub：https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Loon
+
+# ---------------------------------------
+# 导入配置。
+# 导入完成后点 https://www.nsloon.com/openloon/flowmodel=filter 切换至自动分流模式。
+# 再点 https://www.nsloon.com/openloon/proxymode=tun 切换代理模式至 TUN Only 模式 [此操作点击跳转至Loon后即为切换成功]。
+# 打开［MitM］［脚本］［复写］三个功能的开关。
+# 打开［MitM］里的［MitM over HTTP/2］和［QUIC回退保护］开关。
+# 保证Safari是默认浏览器的情况下，安装并信任证书。
+# 点击Loon底部导航栏的［配置］→ 右上角的［⋯］，打开［始终开启］的开关。
+# 添加你的机场订阅。
+# 打开Loon的开关后并点击 https://www.nsloon.com/openloon/update?sub=all 一键更新所有外部资源。
+
+# ---------------------------------------
+# 插件库如下
+# https://loon-plugin.vercel.app/
+# https://whatshub.top/loon/
+
+# ---------------------------------------
+[General]
+doh3-server = https://dns.wwhooo.xyz/name
+doq-server = quic://dns.wwhooo.xyz:853
+doh-server = https://wwhooo.xyz/name
+dns-server = system
+# IPv6 支持
+ip-mode = dual
+ipv6-vif = auto
+# UDP相关
+disable-stun = true
+udp-fallback-mode = REJECT
+# SNI辅助规则匹配
+sni-sniffing = true
+# 策略组切换时关闭连接
+disconnect-on-policy-change = true
+# 域名拦截行为
+domain-reject-mode = DNS
+# > 跳过代理
+# 跳过某个域名或者 IP 段，这些目标主机将不会由 Loon Proxy 处理。
+skip-proxy = localhost,*.local,captive.apple.com,e.crashlytics.com,www.baidu.com,passenger.t3go.cn,yunbusiness.ccb.com,wxh.wo.cn,gate.lagou.com,www.abchina.com.cn,login-service.mobile-bank.psbc.com,mobile-bank.psbc.com,10.0.0.0/8,127.0.0.1/32,172.16.0.0/12,192.168.0.0/16,192.168.122.1/32,193.168.0.1/32,::1/128,fe80::/10
+# > Always Real IP Hosts
+# DNS 数据包将被转发到上游 DNS 服务器。
+real-ip = *.10099.com.cn,*.cmpassport.com,*.jegotrip.com.cn,*.icitymobile.mobi,id6.me,*.pingan.com.cn
+# 绕过路由
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.18.0.0/15,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+# DNS 服务器
+dns-server = 8.8.4.4,8.8.8.8
+#doh-server = https://9f3b7c1e4a6d8b2f5c0e7a9d3b1f6c4e.cloudlinks.info:8080
+# doh3-server = https://dns.google/dns-query,https://dns.alidns.com/dns-query
+# doh-server = https://doh.dns.apple.com/dns-query,https://dns.google/dns-query,https://dns.alidns.com/dns-query
+
+# Hijack DNS
+# 默认情况下，Loon 只返回发送到 Loon DNS 地址的 DNS 查询的假 IP 地址(198.18.0.2)。
+# 有些设备或软件总是使用硬编码的 DNS 服务器。 (例如 Google Speakers 总是使用 8.8.8.8)。 您可以使用此选项劫持查询，以获得一个假地址。
+hijack-dns = 8.8.8.8:53,8.8.4.4:53
+# Wi-Fi 访问
+allow-wifi-access = false
+wifi-access-http-port = 1234
+wifi-access-socks5-port = 1235
+mitm-on-wifi-access = false
+# 代理测速 URL
+internet-test-url = http://wifi.vivo.com.cn/generate_204
+proxy-test-url = http://www.gstatic.com/generate_204
+# 测速超时 (s)
+test-timeout = 5
+# 网络接口
+interface-mode = auto
+# 当节点连续失败多少次后开始切换节点
+switch-node-after-failure-times = 3
+# ssid-trigger参数，用于指定SSID下流量模式切换，（default表示默认，cellular表示蜂窝，目前支持三种值：rule，direct，proxy） 
+# ssid-trigger = "default":rule, "cellular":rule,"ASUS_5G":direct
+# geoip和asn
+geoip-url = https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/Country.mmdb
+ipasn-url = https://cdn.jsdelivr.net/gh/P3TERX/GeoLite.mmdb@download/GeoLite2-ASN.mmdb
+# 解析器
+resource-parser = https://cdn.jsdelivr.net/gh/sub-store-org/Sub-Store@release/sub-store-parser.loon.min.js
+
+# ---------------------------------------
+[Host]
+raw.githubusercontent.com = server:8.8.8.8
+
+# ---------------------------------------
+[Proxy]
+
+# ---------------------------------------
+[Remote Proxy]
+下北沢 = https://api.cloudlinks.info/linkcloud/bUFBA5SnmLGEA58X?clash=1,parser-enabled = true,udp=default,block-quic=default,fast-open=default,vmess-aead=default,skip-cert-verify=default,enabled=true,flexible-sni=true
+Doriya = https://subcdn.rtx.al/getgetsub/d9a6e1d2f86a92d24faa69d2daf3b55b,udp=default,block-quic=default,fast-open=default,vmess-aead=default,skip-cert-verify=default,enabled=true,flexible-sni=true
+🐟临时使用 = https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml#delreg=.*&rename=@tg%40ddgksf2021-+@num-$index7,parser-enabled = true,udp=true,block-quic=true,fast-open=true,vmess-aead=true,skip-cert-verify=true,enabled=false,flexible-sni=true
+
+# ---------------------------------------
+[Proxy Group]
+手动 = select,美国,加拿大,欧盟,英国,台湾,香港,韩国,日本,新加坡,家宽,img-url = https://raw.githubusercontent.com/Orz-3/mini/master/Alpha/Maying.png
+FINAL = select,全球加速,DIRECT,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+全球加速 = select,手动,节点选择,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+节点选择 = select,手动,香港节点,台湾节点,狮城节点,日本节点,韩国节点,阿美利卡,加拿大鹅,欧盟委员会,日不落帝国,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Proxy.png
+苹果服务 = select,节点选择,DIRECT,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
+国际媒体 = select,节点选择,香港节点,台湾节点,阿美利卡,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Streaming.png
+Spotify = select,香港节点,阿美利卡,日不落帝国,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+哔哩哔哩 = select,DIRECT,节点选择,香港节点,台湾节点,阿美利卡,img-url = https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/bilibili.png
+日不落帝国 = url-test,英国,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_Kingdom.png
+阿美利卡 = url-test,美国,url = http://www.qualcomm.cn/generate_204,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+香港节点 = url-test,香港,url = http://www.qualcomm.cn/generate_204,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+台湾节点 = url-test,台湾,url = http://www.qualcomm.cn/generate_204,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Taiwan.png
+狮城节点 = url-test,新加坡,url = http://www.qualcomm.cn/generate_204,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+韩国节点 = url-test,韩国,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+日本节点 = url-test,日本,url = http://www.qualcomm.cn/generate_204,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+加拿大鹅 = url-test,加拿大,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Canada.png
+欧盟委员会 = url-test,欧盟,interval = 600,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/European_Union.png
+家宽 Home = url-test,家宽,interval = 600,img-url = homekit
+# 解锁节点 = select,网易解锁,img-url = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Netease_Music_Unlock.png
+
+# ---------------------------------------
+[Remote Filter]
+美国 = NameRegex, FilterKey = "(?i)(美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)"
+加拿大 = NameRegex, FilterKey = "CA"
+欧盟 = NameRegex, FilterKey = "(?=.*(?i)(德国|Germany|法国|France|意大利|Italy|西班牙|Spain|奥地利|Austria|比利时|Belgium|保加利亚|Bulgaria|克罗地亚|Croatia|塞浦路斯|Cyprus|捷克|Czechia|捷克共和国|Czech Republic|丹麦|Denmark|爱沙尼亚|Estonia|芬兰|Finland|希腊|Greece|匈牙利|Hungary|爱尔兰|Ireland|拉脱维亚|Latvia|立陶宛|Lithuania|卢森堡|Luxembourg|马耳他|Malta|荷兰|Netherlands|波兰|Poland|葡萄牙|Portugal|罗马尼亚|Romania|斯洛伐克|Slovakia|斯洛文尼亚|Slovenia|瑞典|Sweden))"
+英国 = NameRegex, FilterKey = "🇬🇧|英国|UK|伦敦|英格兰|伯明翰|泰恩河畔纽卡斯尔|利兹|爱丁堡|格拉斯哥|苏格兰"
+台湾 = NameRegex, FilterKey = "(?i)(台|TW|Tai)(?!.*防(失联|丢失))"
+香港 = NameRegex, FilterKey = "(?i)(港|HK|Hong)"
+日本 = NameRegex, FilterKey = "(?i)(日本|川日|东京|大阪|泉日|埼玉|沪日|深日|JP|Japan)"
+韩国 = NameRegex, FilterKey = "(?i)(KR|Korea|KOR|首尔|韩|韓)"
+新加坡 = NameRegex, FilterKey = "(?i)(新加坡|坡|狮城|SG|Singapore)"
+家宽 = NameKeyword, FilterKey = "家宽"
+
+# ---------------------------------------
+[Remote Rule]
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Hijacking/Hijacking.list, policy=REJECT-ARRAY, tag=反劫持, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Privacy/Privacy.list, policy=REJECT-ARRAY, tag=隐私保护, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list, policy=DIRECT, tag=规则修正, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/GitHub/GitHub.list, policy=全球加速, tag=Github, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list, policy=DIRECT, tag=微信直连, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Tencent/Tencent.list, policy=DIRECT, tag=Tencent, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/DouYin/DouYin.list, policy=DIRECT, tag=抖音, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/GoogleVoice.list, policy=阿美利卡, tag=Google Voice, enabled=true
+https://gist.githubusercontent.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4/raw/Ai.yaml, policy=阿美利卡, tag=Ai-All-In-One, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Spotify/Spotify.list, policy=Spotify, tag=Spotify音乐, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/Streaming.list, policy=国际媒体, tag=国际媒体, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/StreamingSE.list, policy=哔哩哔哩, tag=哔哩哔哩, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Apple/Apple.list, policy=苹果服务, tag=苹果服务, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/Apple/Apple_Domain.list, policy=苹果服务, tag=苹果服务_域名, enabled=true
+https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Proxy.list, policy=全球加速, tag=全球加速, enabled=true
+https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list, policy=DIRECT, tag=国内网站, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/ChinaMax/ChinaMax.list, policy=DIRECT, tag=国内网站/IP合集, enabled=true
+https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Loon/ChinaMax/ChinaMax_Domain.list, policy=DIRECT, tag=国内网站/IP合集-Domain, enabled=true
+
+# ---------------------------------------
+[Proxy Chain]
+[Rule]
+DOMAIN,dns.google,阿美利卡
+DOMAIN-KEYWORD,github,全球加速
+DOMAIN,raw.githubusercontent.com,全球加速
+# > 一些比较容易忽视的分流
+# DOMAIN, ad.12306.cn, DIRECT
+# DOMAIN, sdkapp.uve.weibo.com, DIRECT
+
+# > local
+IP-CIDR,10.0.0.0/8,DIRECT
+IP-CIDR,127.0.0.0/8,DIRECT
+IP-CIDR,172.16.0.0/12,DIRECT
+IP-CIDR,192.168.0.0/16,DIRECT
+IP-CIDR,224.0.0.0/24,DIRECT
+IP-CIDR,182.254.116.0/24,DIRECT
+
+# > geoip
+GEOIP,CN,DIRECT
+FINAL,FINAL
+
+# ---------------------------------------
+[Rewrite]
+
+# ---------------------------------------
+[Remote Rewrite]
+
+# ---------------------------------------
+[Script]
+
+# ---------------------------------------
+[Remote Script]
+
+# ---------------------------------------
+[Plugin]
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Remove_ads_by_keli.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, enabled=true
+https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Loon.module, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rewrite/Loon/AdvertisingLite/AdvertisingLite.plugin, enabled=true
+https://ddgksf2013.top/module/ScriptHub.Loon.plugin, enabled=true
+https://github.com/chavyleung/scripts/raw/master/box/rewrite/boxjs.rewrite.loon.plugin, policy=FINAL, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://github.com/NSRingo/Maps/releases/latest/download/iRingo.Maps.plugin, enabled=false
+https://kelee.one/Tool/Loon/Lpx/Auto_Join_TF.lpx, policy=DIRECT, enabled=true
+
+# ---------------------------------------
+[Mitm]
+hostname =
+ca-p12 = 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
+ca-passphrase = 1H5K30DT
+skip-server-cert-verify = true
+
+# ---------------------------------------
